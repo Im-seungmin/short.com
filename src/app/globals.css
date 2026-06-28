@@ -1,0 +1,52 @@
+@import "tailwindcss";
+
+@theme {
+  /* Brand palette — blue SaaS (per mockup) */
+  --color-brand: #2563eb;
+  --color-brand-dark: #1d4ed8;
+  --color-brand-light: #eff6ff;
+  --color-brand-soft: #dbeafe;
+
+  /* Ink / dark surfaces (Results dark card, Why band) */
+  --color-ink: #0f172a;
+  --color-ink-soft: #1e293b;
+  --color-ink-line: #334155;
+
+  /* Neutral surfaces */
+  --color-surface: #f8fafc;
+  --color-line: #e2e8f0;
+
+  /* Korean-first font stack (Pretendard loaded via <link> in layout) */
+  --font-sans: "Pretendard Variable", Pretendard, system-ui, -apple-system,
+    "Segoe UI", Roboto, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+}
+
+:root {
+  --background: #ffffff;
+  --foreground: #0f172a;
+  /* sticky header height — used for scroll-padding so anchor links clear the header */
+  --header-h: 64px;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: var(--header-h);
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Reusable empty-media placeholder (images/video intentionally left blank) */
+@utility media-ph {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-image: linear-gradient(135deg, #f1f5f9 0%, #e2e8f0 100%);
+  color: #94a3b8;
+  overflow: hidden;
+}
