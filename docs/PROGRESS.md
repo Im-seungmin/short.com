@@ -1,0 +1,26 @@
+# PROGRESS
+
+## 2026-06-28
+### Completed
+- 기획서.pdf 분석 (CID 폰트 → PNG 렌더 후 판독)
+- Next.js 16 App Router + TS + Tailwind v4 프로젝트 스캐폴드
+- 디자인 시스템: 브랜드 토큰(blue SaaS), Pretendard 자체호스팅, ko 로케일
+- 단일 콘텐츠 소스 `src/lib/content.ts` (추후 Vercel KV 가 덮어쓸 구조)
+- 공유 레이어: Container, Icons(인라인 SVG), Header(64px), Footer(다크), FloatingCTA(카톡·전화)
+- 랜딩 6개 섹션 병렬 구현(에이전트): Hero / Portfolio / Process / Results / Pricing / Contact
+- 레이아웃: mockup 좌/우 2단 → **세로 1단 스크롤**로 재배치 (사용자 지시)
+- 이미지/영상 전부 회색 박스 placeholder
+- 문의 폼 UI 전용(검증+성공 상태, 네트워크 호출 없음 — 이메일/문자 API 제외)
+- SEO: metadata/sitemap/robots, /privacy 페이지
+- 보안 리뷰 대응: 폰트 CDN→자체호스팅(next/font/local)
+- 검증: `npm run build` ✓, `npm run lint` ✓, 브라우저 전 섹션 시각 확인 ✓
+
+### Next session
+- Phase 2 시작: Vercel KV 관리자 페이지 (포트폴리오 CRUD + 요금제 수정)
+- 사용자에게 추후 제공 항목 수집 (docs/WAITING.md 참고)
+- 도메인 확정 시 SITE_URL 교체
+
+### Blockers / Notes
+- 대부분의 외부 연동(이메일/문자/GA4/카톡 채널)은 키·정보 대기 (docs/WAITING.md)
+- 개발 서버: `npm run dev` → http://localhost:3000
+- 콘솔의 hydration 경고는 네이버 브라우저 확장(data-yd-*) 주입 때문 — 코드 이슈 아님
