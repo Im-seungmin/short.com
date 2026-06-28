@@ -10,6 +10,13 @@
 - Pricing: 카드 동일화(추천 배지·하이라이트 제거) + 체크→동그라미 불릿 + "맞춤 제안" 문구 제거 + CTA 전부 파랑
 - 문의하기(Contact) 섹션 제거(우선) → 상담/문의 CTA는 #footer, "더 많은 성과"는 #portfolio 로 연결. Contact.tsx 파일은 유지(추후 복구)
 - 검증: build ✓ / lint ✓ / 브라우저 전 섹션 시각 확인 ✓
+### Next session
+- 사용자 결정: 문의하기(Contact) 섹션 복구 여부 / 복구 시 위치
+- (선택) Portfolio 캐러셀 카드 폭 확대 검토
+- Phase 2 — Vercel KV 관리자 페이지 착수
+### Blockers / Notes
+- 현재 상담/문의 CTA → #footer 임시 연결 (Contact 폼 복구 시 #contact 로 환원)
+- 커밋: 9ef6b61 (디자인 수정 2차)
 
 ## 2026-06-28
 ### Completed

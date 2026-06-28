@@ -9,6 +9,7 @@
 - [ ] 포트폴리오 실제 영상/썸네일 (현재 placeholder, "생성 중")
 
 ## 결정 대기
+- [ ] 문의하기(Contact) 섹션 복구 여부 — 우선 제거됨, CTA는 #footer 임시 연결
 - [ ] 요금제 노출 방식 최종 확정 (현재 Starter/Growth/Premium 기준 디자인)
 - [ ] 도메인 확정 (현재 SITE_URL=https://shorts.com 임시 — sitemap/robots/metadata)
 
