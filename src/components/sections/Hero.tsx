@@ -15,10 +15,10 @@ export default function Hero() {
             <h1 className="text-4xl font-extrabold leading-tight tracking-tight text-ink sm:text-5xl lg:text-6xl">
               {hero.headlineTop}
               <br />
-              <span className="text-brand">{hero.headlineBottom}</span>
+              {hero.headlineBottom}
             </h1>
 
-            <p className="mt-6 text-lg font-bold text-ink sm:text-xl">
+            <p className="mt-6 text-lg font-bold text-brand sm:text-xl">
               {hero.subheadStrong}
             </p>
             <p className="mt-3 text-base leading-relaxed text-slate-600 sm:text-lg">
@@ -56,9 +56,9 @@ export default function Hero() {
         <div className="mt-16 grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-line bg-line shadow-sm sm:mt-20 sm:grid-cols-4">
           {hero.stats.map((stat) => (
             <div key={stat.label} className="bg-white px-4 py-7 text-center">
-              <p className="text-3xl font-extrabold tracking-tight text-brand sm:text-4xl">
+              <p className="text-3xl font-extrabold tracking-tight text-ink sm:text-4xl">
                 {stat.value}
-                <span className="ml-1 text-base font-semibold text-ink">
+                <span className="ml-1 text-base font-semibold text-slate-500">
                   {stat.unit}
                 </span>
               </p>

@@ -3,7 +3,6 @@ import Portfolio from "@/components/sections/Portfolio";
 import Process from "@/components/sections/Process";
 import Results from "@/components/sections/Results";
 import Pricing from "@/components/sections/Pricing";
-import Contact from "@/components/sections/Contact";
 
 /**
  * 쇼츠닷컴 랜딩 — 단일 컬럼(세로 1단) 스크롤.
@@ -18,7 +17,6 @@ export default function Home() {
       <Process />
       <Results />
       <Pricing />
-      <Contact />
     </div>
   );
 }

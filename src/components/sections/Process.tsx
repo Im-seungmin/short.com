@@ -24,13 +24,10 @@ export default function Process() {
       <Container>
         {/* 헤더 */}
         <div className="text-center">
-          <p className="text-sm font-semibold uppercase tracking-wider text-brand">
-            {process.eyebrow}
-          </p>
-          <h2 className="mt-3 text-3xl font-bold tracking-tight text-ink sm:text-4xl">
+          <h2 className="text-3xl font-bold tracking-tight text-ink sm:text-4xl">
             {process.title}
             <br />
-            <span className="text-brand">{process.titleAccent}</span>
+            {process.titleAccent}
           </h2>
         </div>
 
@@ -44,14 +41,9 @@ export default function Process() {
                 key={step.no}
                 className="relative flex flex-col items-center text-center"
               >
-                {/* 원형 아이콘 배지 + 번호 */}
-                <div className="relative">
-                  <div className="flex h-16 w-16 items-center justify-center rounded-full bg-brand-light text-brand">
-                    <Icon className="h-7 w-7" aria-hidden="true" />
-                  </div>
-                  <span className="absolute -right-1 -top-1 flex h-6 w-6 items-center justify-center rounded-full bg-brand text-xs font-bold text-white">
-                    {step.no}
-                  </span>
+                {/* 원형 아이콘 배지 */}
+                <div className="flex h-16 w-16 items-center justify-center rounded-full bg-brand-light text-brand">
+                  <Icon className="h-7 w-7" aria-hidden="true" />
                 </div>
 
                 {/* 이름 + 설명 */}

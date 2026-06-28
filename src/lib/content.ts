@@ -39,8 +39,8 @@ export const hero = {
   subheadStrong: "신규 고객을 만드는 숏폼 콘텐츠",
   subhead:
     "숏폼 콘텐츠 하나로 잠재 고객의 관심을 끌고, 상담과 예약, 실제 매출로 연결합니다.",
-  primaryCta: { label: "무료 샘플 받아보기", href: "#contact" },
-  secondaryCta: { label: "상담 문의하기", href: "#contact" },
+  primaryCta: { label: "무료 샘플 받아보기", href: "#footer" },
+  secondaryCta: { label: "상담 문의하기", href: "#footer" },
   // 히어로 하단 통계 바
   stats: [
     { value: "1,250+", unit: "건", label: "누적 제작 영상" },
@@ -102,7 +102,7 @@ export const results = {
     { value: "18건", label: "실제 예약", caption: "예약 전환" },
     { value: "5건", label: "실제 방문", caption: "방문 전환" },
   ],
-  moreCta: { label: "더 많은 성과 사례 보기", href: "#contact" },
+  moreCta: { label: "더 많은 성과 사례 보기", href: "#portfolio" },
 } as const;
 
 export type PricingPlan = {
@@ -128,7 +128,7 @@ export const pricing = {
       priceNote: "",
       features: ["숏폼 영상 4편 / 월", "기본 기획 및 편집", "업로드 가이드 제공"],
       highlight: false,
-      cta: { label: "상담 문의", href: "#contact" },
+      cta: { label: "상담 문의", href: "#footer" },
     },
     {
       id: "growth",
@@ -137,7 +137,7 @@ export const pricing = {
       priceNote: "",
       features: ["숏폼 영상 8편 / 월", "맞춤 기획 및 편집", "업로드 + 해시태그 전략"],
       highlight: true,
-      cta: { label: "상담 문의", href: "#contact" },
+      cta: { label: "상담 문의", href: "#footer" },
     },
     {
       id: "premium",
@@ -146,7 +146,7 @@ export const pricing = {
       priceNote: "",
       features: ["맞춤형 영상 무제한", "SNS 운영 대행 포함", "성과 리포트 제공"],
       highlight: false,
-      cta: { label: "상담 문의", href: "#contact" },
+      cta: { label: "상담 문의", href: "#footer" },
     },
   ] as PricingPlan[],
 } as const;

@@ -38,7 +38,7 @@ export default function Header() {
 
         {/* 데스크탑 CTA */}
         <a
-          href="#contact"
+          href="#footer"
           className="hidden rounded-lg bg-brand px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-brand-dark md:inline-flex"
         >
           상담 문의하기
@@ -71,7 +71,7 @@ export default function Header() {
               </a>
             ))}
             <a
-              href="#contact"
+              href="#footer"
               onClick={() => setOpen(false)}
               className="mt-2 rounded-lg bg-brand px-4 py-3 text-center text-base font-semibold text-white"
             >
