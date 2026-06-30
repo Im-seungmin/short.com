@@ -7,7 +7,7 @@ import { results } from "@/lib/content";
  */
 export default function Results() {
   return (
-    <section id="results" className="bg-ink p-4 sm:p-5 lg:p-3">
+    <section id="results" className="bg-ink p-4 sm:p-5 lg:p-4">
       <h2 className="text-center text-lg font-bold tracking-tight text-white sm:text-xl lg:text-[1.2rem]">
         {results.title}
       </h2>

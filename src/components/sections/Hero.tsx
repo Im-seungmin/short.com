@@ -37,7 +37,7 @@ export default function Hero() {
       {/* 통계 바 */}
       <div className="mt-6 grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-line bg-line shadow-sm sm:grid-cols-4 lg:mt-5">
         {hero.stats.map((stat) => (
-          <div key={stat.label} className="bg-white px-3 py-4 text-center lg:py-3">
+          <div key={stat.label} className="bg-white px-3 py-4 text-center lg:py-4">
             <p className="text-xs font-medium text-slate-500 sm:text-sm lg:text-[0.85rem]">
               {stat.label}
             </p>

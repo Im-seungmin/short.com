@@ -5,7 +5,7 @@ import { useEffect, useState, type ReactNode } from "react";
 // 헤더+콘텐츠+푸터 전체를 담는 고정 디자인 캔버스(16:9). 창에 맞춰 통째 scale →
 // 어느 해상도서든 폰트·간격·레이아웃 비율이 100% 동일(노트북은 작게 축소될 뿐).
 const DESIGN_W = 1600;
-const DESIGN_H = 820;
+const DESIGN_H = 900;
 // 이 폭 미만(폰)만 스케일 끄고 세로 스택. 노트북(>=768)은 전부 동일 비율 스케일.
 const MIN_DESKTOP_W = 768;
 
