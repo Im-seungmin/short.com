@@ -1,66 +1,52 @@
 "use client";
 
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 
-// 가운데 콘텐츠(좌/우 2단)의 고정 디자인 크기. 헤더·푸터는 이 캔버스 밖(full-width 실제 크기).
+// 헤더+콘텐츠+푸터 전체를 담는 고정 디자인 캔버스(16:9). 창에 맞춰 통째 scale →
+// 어느 해상도서든 폰트·간격·레이아웃 비율이 100% 동일(노트북은 작게 축소될 뿐).
 const DESIGN_W = 1600;
-const DESIGN_H = 780;
-const MIN_DESKTOP_W = 1024;
+const DESIGN_H = 900;
+// 이 폭 미만(폰)만 스케일 끄고 세로 스택. 노트북(>=768)은 전부 동일 비율 스케일.
+const MIN_DESKTOP_W = 768;
 
 /**
- * Scale-to-fit — 헤더/푸터 사이의 콘텐츠 영역(부모 컨테이너)에 맞춰 1600×780 디자인을
- * transform:scale 로 통째 맞춘다(한 화면·무스크롤·무잘림). 헤더·푸터는 이 컴포넌트 밖에서
- * full-width 실제 크기로 렌더되므로 가장자리까지 꽉 차고 잘리지 않는다.
- * 모바일(<1024px)은 스케일 없이 children 을 자연 흐름으로(세로 스택 스크롤).
+ * Scale-to-fit — 1600×900 디자인(헤더+2단 콘텐츠+푸터)을 transform:scale 로 창에 맞춘다.
+ * 16:9/16:10 노트북은 가로 꽉 채우며 통째 축소 → 데스크탑과 비율 완전 동일.
+ * MIN_DESKTOP_W 미만(폰)은 스케일 없이 세로 스택 스크롤.
  */
 export default function FitToScreen({ children }: { children: ReactNode }) {
-  const [desktop, setDesktop] = useState(false);
   const [scale, setScale] = useState<number | null>(null);
-  const rootRef = useRef<HTMLDivElement>(null);
 
-  // 데스크탑 여부 (SSR/첫 렌더는 false → 모바일 자연 흐름, 하이드레이션 안전)
   useEffect(() => {
-    const check = () => setDesktop(window.innerWidth >= MIN_DESKTOP_W);
-    check();
-    window.addEventListener("resize", check);
-    return () => window.removeEventListener("resize", check);
-  }, []);
-
-  // 데스크탑: 컨테이너 크기에 맞춰 scale 계산 (ResizeObserver 로 부모 크기 추적)
-  useEffect(() => {
-    if (!desktop) {
-      setScale(null);
-      return;
-    }
-    const el = rootRef.current;
-    if (!el) return;
     const compute = () => {
-      const w = el.clientWidth;
-      const h = el.clientHeight;
-      if (w && h) setScale(Math.min(w / DESIGN_W, h / DESIGN_H));
+      const vw = window.innerWidth;
+      const vh = window.innerHeight;
+      if (vw < MIN_DESKTOP_W) {
+        setScale(null);
+        return;
+      }
+      setScale(Math.min(vw / DESIGN_W, vh / DESIGN_H));
     };
     compute();
-    const ro = new ResizeObserver(compute);
-    ro.observe(el);
-    return () => ro.disconnect();
-  }, [desktop]);
+    window.addEventListener("resize", compute);
+    return () => window.removeEventListener("resize", compute);
+  }, []);
 
-  // 모바일/초기: 자연 흐름
-  if (!desktop) {
-    return <>{children}</>;
+  // 폰(또는 SSR 초기): 자연 세로 스택
+  if (scale === null) {
+    return <div className="flex min-h-dvh flex-col">{children}</div>;
   }
 
-  // 데스크탑: 콘텐츠 영역을 채우는 박스 안에서 1600×780 디자인을 가운데 scale
+  // 데스크탑/노트북: 1600×900 캔버스를 가운데서 통째 scale
   return (
-    <div ref={rootRef} className="absolute inset-0 overflow-hidden">
+    <div className="fixed inset-0 overflow-hidden bg-white">
       <div
-        className="absolute left-1/2 top-1/2"
+        className="absolute left-1/2 top-1/2 flex flex-col overflow-hidden"
         style={{
           width: DESIGN_W,
           height: DESIGN_H,
-          transform: `translate(-50%, -50%) scale(${scale ?? 1})`,
+          transform: `translate(-50%, -50%) scale(${scale})`,
           transformOrigin: "center center",
-          visibility: scale == null ? "hidden" : "visible",
         }}
       >
         {children}

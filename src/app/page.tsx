@@ -9,10 +9,9 @@ import Pricing from "@/components/sections/Pricing";
  *   좌단: Hero + 통계바 + Portfolio
  *   우단: Process(Why) + Results(성과) + Pricing
  * 문의 폼은 섹션이 아니라 팝업(ContactModal) — 상담/문의 CTA 가 연다.
- * 데스크탑(lg+)은 1600×780 콘텐츠 캔버스 안에서 좌/우 2단을 고정 크기로 배치하고,
- * FitToScreen 이 헤더·푸터 사이 영역에 맞춰 통째 scale 한다(한 화면·무스크롤·무잘림).
- * 헤더는 좌측 섹션(50%) 위에만, 푸터는 캔버스 밖 full-width. 모바일은 컬럼이 위→아래로 쌓여 스크롤.
- * 좌/우는 각 50% 폭, 좌우 패딩(px-8)은 유지.
+ * 헤더+2단 콘텐츠+푸터 전체가 FitToScreen 의 1600×900 캔버스 안에 있고, 창 크기에 맞춰
+ * 통째 scale 된다 → 노트북이든 모니터든 폰트·간격·레이아웃 비율 100% 동일(작게 축소될 뿐).
+ * 좌/우는 각 50% 폭, 좌우 패딩(px-8) 유지. 폰(<768px)은 컬럼이 위→아래로 쌓여 스크롤.
  */
 export default function Home() {
   return (

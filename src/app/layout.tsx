@@ -57,12 +57,12 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="ko" className={`${pretendard.variable} antialiased`}>
-      <body className="flex min-h-dvh flex-col bg-white text-ink lg:h-dvh lg:overflow-hidden">
-        <Header />
-        <main className="relative flex-1 lg:min-h-0">
-          <FitToScreen>{children}</FitToScreen>
-        </main>
-        <Footer />
+      <body className="bg-white text-ink">
+        <FitToScreen>
+          <Header />
+          <main className="flex-1 overflow-hidden">{children}</main>
+          <Footer />
+        </FitToScreen>
         <FloatingCTA />
         <ContactModal />
       </body>
