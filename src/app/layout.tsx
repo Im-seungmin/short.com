@@ -4,6 +4,7 @@ import "./globals.css";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import FloatingCTA from "@/components/FloatingCTA";
+import ContactModal from "@/components/ContactModal";
 
 const SITE_URL = "https://shorts.com";
 
@@ -54,12 +55,13 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="ko" className={`${pretendard.variable} h-full antialiased`}>
-      <body className="min-h-full flex flex-col bg-white text-ink">
+    <html lang="ko" className={`${pretendard.variable} antialiased`}>
+      <body className="flex min-h-dvh flex-col bg-white text-ink lg:h-dvh lg:overflow-hidden">
         <Header />
-        <main className="flex-1">{children}</main>
+        <main className="flex-1 lg:min-h-0">{children}</main>
         <Footer />
         <FloatingCTA />
+        <ContactModal />
       </body>
     </html>
   );

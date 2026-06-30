@@ -9,7 +9,6 @@
 - [ ] 포트폴리오 실제 영상/썸네일 (현재 placeholder, "생성 중")
 
 ## 결정 대기
-- [ ] 문의하기(Contact) 섹션 복구 여부 — 우선 제거됨, CTA는 #footer 임시 연결
 - [ ] 요금제 노출 방식 최종 확정 (현재 Starter/Growth/Premium 기준 디자인)
 - [ ] 도메인 확정 (현재 SITE_URL=https://shorts.com 임시 — sitemap/robots/metadata)
 
@@ -19,4 +18,5 @@
 - [ ] Vercel KV 프로비저닝 (관리자 페이지)
 
 ## 최근 완료
-- (없음)
+- (2026-06-30) Contact 섹션 → 팝업(ContactModal) 전환. #contact 앵커 제거 → 상담/문의 CTA 는 ContactTrigger 가 모달을 연다. 레이아웃 기획서 2단 한 화면으로 환원.
+- (2026-06-29) 문의하기(Contact) 섹션 홈 복구 + 상담/문의 CTA #contact 환원

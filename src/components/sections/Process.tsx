@@ -1,4 +1,3 @@
-import Container from "@/components/ui/Container";
 import {
   MessageIcon,
   ClipboardIcon,
@@ -10,58 +9,50 @@ import {
 import { process } from "@/lib/content";
 
 // 스텝 순서에 맞춘 아이콘: 1 상담 · 2 기획 · 3 제작 · 4 업로드&운영 · 5 문의 발생
-const stepIcons = [
-  MessageIcon,
-  ClipboardIcon,
-  VideoIcon,
-  RocketIcon,
-  TargetIcon,
-];
+const stepIcons = [MessageIcon, ClipboardIcon, VideoIcon, RocketIcon, TargetIcon];
 
+/**
+ * Process — 우측 컬럼 최상단. "우리가 만드는 것은 결과입니다" + 5단계.
+ * 한 화면용 컴팩트: 한 줄 5스텝(작은 배지).
+ */
 export default function Process() {
   return (
-    <section id="process" className="bg-white py-16 sm:py-24">
-      <Container>
-        {/* 헤더 */}
-        <div className="text-center">
-          <h2 className="text-3xl font-bold tracking-tight text-ink sm:text-4xl">
-            {process.title}
-            <br />
-            {process.titleAccent}
-          </h2>
-        </div>
+    <section id="process">
+      <h2 className="text-center text-xl font-bold tracking-tight text-ink sm:text-2xl">
+        {process.title}
+        <br />
+        {process.titleAccent}
+      </h2>
 
-        {/* 5단계 프로세스 */}
-        <div className="mt-12 grid grid-cols-1 gap-y-10 gap-x-6 sm:grid-cols-2 sm:gap-y-12 lg:mt-16 lg:grid-cols-5 lg:gap-x-4">
-          {process.steps.map((step, i) => {
-            const Icon = stepIcons[i];
-            const isLast = i === process.steps.length - 1;
-            return (
-              <div
-                key={step.no}
-                className="relative flex flex-col items-center text-center"
-              >
-                {/* 원형 아이콘 배지 */}
-                <div className="flex h-16 w-16 items-center justify-center rounded-full bg-brand-light text-brand">
-                  <Icon className="h-7 w-7" aria-hidden="true" />
-                </div>
-
-                {/* 이름 + 설명 */}
-                <h3 className="mt-5 font-semibold text-ink">{step.name}</h3>
-                <p className="mt-2 text-sm text-slate-500">{step.desc}</p>
-
-                {/* lg 커넥터 화살표 (모바일·태블릿 숨김) */}
-                {!isLast && (
-                  <ArrowRightIcon
-                    className="absolute right-0 top-8 hidden h-6 w-6 -translate-y-1/2 translate-x-1/2 text-slate-300 lg:block"
-                    aria-hidden="true"
-                  />
-                )}
+      <div className="mt-5 grid grid-cols-5 gap-x-2">
+        {process.steps.map((step, i) => {
+          const Icon = stepIcons[i];
+          const isLast = i === process.steps.length - 1;
+          return (
+            <div
+              key={step.no}
+              className="relative flex flex-col items-center text-center"
+            >
+              <div className="flex h-11 w-11 items-center justify-center rounded-full bg-brand-light text-brand">
+                <Icon className="h-5 w-5" aria-hidden="true" />
               </div>
-            );
-          })}
-        </div>
-      </Container>
+              <h3 className="mt-2 text-xs font-semibold text-ink sm:text-sm">
+                {step.name}
+              </h3>
+              <p className="mt-1 hidden text-xs leading-snug text-slate-500 xl:block">
+                {step.desc}
+              </p>
+
+              {!isLast && (
+                <ArrowRightIcon
+                  className="absolute right-0 top-[22px] h-4 w-4 -translate-y-1/2 translate-x-1/2 text-slate-300"
+                  aria-hidden="true"
+                />
+              )}
+            </div>
+          );
+        })}
+      </div>
     </section>
   );
 }

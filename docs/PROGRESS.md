@@ -1,5 +1,20 @@
 # PROGRESS
 
+## 2026-06-30 (레이아웃 환원 — 2단 한 화면 + 문의 팝업)
+### Completed
+- **문의 폼 → 팝업(모달)**: `ContactModal`(신규, client) 로 이전, `Contact.tsx` 섹션 삭제. 상담/문의 CTA 전부 `ContactTrigger`(신규, client) 가 전역 `open-contact` 이벤트로 연다(헤더 데스크탑/모바일, Hero ×2, Pricing ×3, FloatingCTA 카톡). X·Esc·배경클릭 닫기, 포커스 진입·Tab 트랩·복귀, body 스크롤 잠금. 의존성 추가 없음.
+- **레이아웃 mockup 환원**: 세로 1단 스크롤 → 기획서 좌/우 2단 **한 화면(스크롤 없음, lg+)**. page.tsx `lg:grid-cols-2` (좌: Hero+통계바+Portfolio / 우: Process+Results+Pricing). layout.tsx `lg:h-dvh lg:overflow-hidden`. 6개 섹션 전부 컴팩트 변형. Footer 슬림 1행 바. Header/columns/footer 폭 `max-w-[1600px]` 정렬.
+- 모바일은 좌→우 컬럼이 위→아래로 쌓여 스크롤(한 화면은 lg+ 한정).
+- DESIGN-SPEC §1/§5/§6 새 방향으로 갱신.
+- 멀티에이전트 리뷰(18 agents, 4축×검증) → 확정 5건 전부 수정: 모달 포커스 관리, Esc 성공상태 리셋 누락, Header 폭 불일치, DESIGN-SPEC §5/WAITING 문서 표류.
+- 검증: `tsc --noEmit` ✓, 브라우저 시각 확인(1440×900, 1366×768) ✓ — 한 화면·2단·모달·포커스·헤더 정렬 ✓.
+### Next session
+- 사용자 확인: 매우 낮은 뷰포트(<~750px 높이)에서 우측 컬럼 내부 스크롤 허용 여부(현재 `lg:overflow-y-auto` graceful fallback).
+- (선택) FloatingCTA 와 풋터 우하단 겹침 `lg:hidden` 정리 검토.
+- Phase 2 — Vercel KV 관리자 페이지.
+### Blockers / Notes
+- 콘솔 hydration 경고 1건은 브라우저 확장(`data-yd-*` 주입) 탓 — 코드 무관.
+
 ## 2026-06-28 (디자인 수정 2차)
 ### Completed
 - 색상 pdf 준수: Hero 헤드라인 검정·서브헤드 파랑·통계 검정 / Process 제목 검정

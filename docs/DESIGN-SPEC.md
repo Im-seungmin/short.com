@@ -12,10 +12,11 @@
   - `<SCRATCH>/page2.png` (Why 프로세스·실제 성과 다크카드·요금제)
 
 ## 1. 레이아웃 원칙 (가장 중요)
-- **단일 컬럼 세로 스크롤.** mockup 의 좌/우 2단을 위→아래 한 줄로 재배치한다. 절대 2-column hero/페이지 레이아웃 만들지 말 것. 섹션 내부의 카드 grid 는 OK.
-- 각 섹션은 최상위 `<section id="...">` (id 는 지정된 값). 세로 패딩 `py-16 sm:py-24`.
-- 본문 최대폭은 `<Container>` (max-w-6xl) 기준.
-- 완전 반응형. 모바일 우선 (숏폼 고객은 모바일에서 많이 봄). 모바일에서 1열, sm/lg 에서 다열.
+- **좌/우 2단, 한 화면(스크롤 없음).** mockup 그대로 데스크탑(lg+)은 한 뷰포트에 전부 들어간다. 좌단 = Hero+통계바+Portfolio, 우단 = Process+Results+Pricing. 페이지 컴포지션은 `src/app/page.tsx` 의 `lg:grid-cols-2`.
+  - (히스토리: 한때 단일 컬럼 세로 스크롤로 평탄화했으나, 사용자 요청으로 mockup 의 2단 한 화면으로 환원함.)
+- **한 화면 = 컴팩트.** 섹션은 full-bleed bg/`py-24` 를 쓰지 않고 컬럼이 패딩·배경을 준다. 섹션 컴포넌트는 `<section id="...">` + 컴팩트 콘텐츠만 반환. 폰트/여백을 줄여 컬럼 높이에 맞춘다.
+- 문의 폼은 섹션이 아니라 **팝업(`ContactModal`)**. 상담/문의 CTA 는 `ContactTrigger` 로 연다 (`#contact` 앵커 없음).
+- 완전 반응형. 모바일 우선 (숏폼 고객은 모바일에서 많이 봄). **모바일은 좌→우 컬럼이 위→아래로 쌓여 스크롤**(한 화면은 lg+ 한정, 모바일은 전부 못 담음).
 
 ## 2. 디자인 토큰 (Tailwind v4 — 클래스로 사용)
 - 브랜드 블루: `bg-brand` `text-brand` `border-brand` (#2563eb), hover `bg-brand-dark`. 연한 배경 `bg-brand-light`.
@@ -48,11 +49,11 @@ import { VideoIcon } from "@/components/ui/Icons";
 ## 5. 버튼
 - 1차(채움): `inline-flex items-center justify-center rounded-lg bg-brand px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-brand-dark`
 - 2차(외곽): `... border border-line bg-white text-ink hover:bg-surface`
-- CTA href 는 content.ts 의 값 사용 (대부분 `#contact`).
+- **상담/문의 CTA** 는 `<ContactTrigger>` 버튼 — `cta.label` 만 쓰고 클릭 시 `ContactModal` 팝업을 연다 (href 없음, `#contact` 앵커 금지). 길안내용 앵커(예: `results.moreCta` → `#portfolio`)만 content.ts 의 href 값을 쓴다.
 
 ## 6. 클라이언트 vs 서버
 - 기본 **서버 컴포넌트** (`"use client"` 쓰지 말 것).
-- 상태/이벤트 필요할 때만 client: **Contact**(폼), **Portfolio**(업종 필터 토글)만 `"use client"`.
+- 상태/이벤트 필요할 때만 client: **ContactModal**(폼 팝업), **ContactTrigger**(CTA 버튼), **Portfolio**(업종 필터 토글), **Header**(모바일 토글)만 `"use client"`.
 
 ## 7. 산출물 규칙
 - 파일 1개만 작성 (지정된 경로). default export 함수명·section id 는 stub 과 동일하게 유지.
