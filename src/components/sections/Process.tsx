@@ -23,7 +23,7 @@ export default function Process() {
         {process.titleAccent}
       </h2>
 
-      <div className="mt-5 grid grid-cols-5 gap-x-2 lg:mt-4">
+      <div className="mt-5 grid grid-cols-5 gap-x-2 lg:mt-3">
         {process.steps.map((step, i) => {
           const Icon = stepIcons[i];
           const isLast = i === process.steps.length - 1;

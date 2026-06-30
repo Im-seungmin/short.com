@@ -40,7 +40,7 @@ export default function Portfolio() {
       </h2>
 
       {/* 업종 필터 칩 */}
-      <div className="mt-4 -mx-1 overflow-x-auto px-1 lg:mt-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+      <div className="mt-4 -mx-1 overflow-x-auto px-1 lg:mt-3 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
         <div className="flex w-max gap-2">
           {portfolioFilters.map((filter) => {
             const active = selected === filter;
@@ -65,7 +65,7 @@ export default function Portfolio() {
 
       {/* 갤러리 슬라이더 (prev/next) */}
       {items.length > 0 ? (
-        <div className="relative mt-4 lg:mt-4">
+        <div className="relative mt-4 lg:mt-3">
           <button
             type="button"
             onClick={() => slide(-1)}
@@ -106,7 +106,7 @@ export default function Portfolio() {
         </div>
       ) : (
         // 사례 없는 업종(예: 뷰티) 선택 시에도 갤러리 영역 높이 유지 → 레이아웃 안 흔들림
-        <div className="mt-4 flex min-h-[169px] items-center justify-center lg:mt-4">
+        <div className="mt-4 flex min-h-[169px] items-center justify-center lg:mt-3">
           <p className="text-center text-sm text-slate-500">
             준비 중입니다. 곧 더 많은 사례를 만나보실 수 있습니다.
           </p>

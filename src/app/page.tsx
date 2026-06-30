@@ -18,13 +18,13 @@ export default function Home() {
     <div id="top" className="h-full">
       <div className="mx-auto grid h-full max-w-[1600px] grid-cols-1 lg:grid-cols-2">
         {/* 좌단 — 위→아래 꽉 채움(justify-between) */}
-        <div className="flex flex-col gap-6 px-6 py-6 lg:min-h-0 lg:justify-between lg:gap-4 lg:overflow-hidden lg:px-8 lg:py-5">
+        <div className="flex flex-col gap-6 px-6 py-6 lg:min-h-0 lg:justify-between lg:gap-4 lg:overflow-hidden lg:px-8 lg:py-3">
           <Hero />
           <Portfolio />
         </div>
 
         {/* 우단 — 위→아래 꽉 채움 */}
-        <div className="flex flex-col gap-6 px-6 py-6 lg:min-h-0 lg:justify-between lg:gap-3 lg:overflow-hidden lg:px-8 lg:py-5">
+        <div className="flex flex-col gap-6 px-6 py-6 lg:min-h-0 lg:justify-between lg:gap-3 lg:overflow-hidden lg:px-8 lg:py-3">
           <Process />
           <Results />
           <Pricing />

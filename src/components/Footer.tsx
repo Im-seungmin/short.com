@@ -14,7 +14,7 @@ import { company, footer } from "@/lib/content";
 export default function Footer() {
   return (
     <footer id="footer" className="bg-ink text-slate-300">
-      <div className="flex flex-col gap-4 px-6 py-4 lg:flex-row lg:items-center lg:justify-between lg:gap-8 lg:px-10">
+      <div className="flex flex-col gap-4 px-6 py-3 lg:flex-row lg:items-center lg:justify-between lg:gap-8 lg:px-10">
         {/* 로고 + 태그라인 */}
         <div className="flex items-center gap-4">
           <div className="flex items-center gap-2 text-white">
