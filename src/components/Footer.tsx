@@ -7,14 +7,14 @@ import {
 import { company, footer } from "@/lib/content";
 
 /**
- * 다크 풋터 — 기획서 mockup 그대로: 둥근 다크 바 1줄.
+ * 다크 풋터 — 각진 full-width 다크 밴드 1줄 (사용자 지시: 라운드 제거).
  * [로고 + 태그라인] · [내비] · [전화 + 이메일] · [SNS 아이콘]
  * (대표명/사업자등록번호/copyright/개인정보처리방침 등은 mockup 에 없음 → 미표시)
  */
 export default function Footer() {
   return (
-    <footer id="footer" className="px-4 pb-4 lg:px-5 lg:pb-5">
-      <div className="flex flex-col gap-4 rounded-2xl bg-ink px-6 py-4 text-slate-300 lg:flex-row lg:items-center lg:justify-between lg:gap-8 lg:px-8">
+    <footer id="footer" className="bg-ink text-slate-300">
+      <div className="flex flex-col gap-4 px-6 py-4 lg:flex-row lg:items-center lg:justify-between lg:gap-8 lg:px-10">
         {/* 로고 + 태그라인 */}
         <div className="flex items-center gap-4">
           <div className="flex items-center gap-2 text-white">
