@@ -11,8 +11,7 @@ import { portfolio, portfolioFilters, portfolioSection } from "@/lib/content";
 type Filter = (typeof portfolioFilters)[number];
 
 /**
- * Portfolio — 좌측 컬럼 하단. 업종 필터 + 가로 카드 슬라이더.
- * 한 화면 레이아웃에 맞춰 컴팩트 (작은 4:3 카드).
+ * Portfolio — 좌측 컬럼 하단. 업종 필터 + 가로 카드 슬라이더 (고정 크기, 캔버스 scale).
  */
 export default function Portfolio() {
   const [selected, setSelected] = useState<Filter>("전체");
@@ -36,12 +35,12 @@ export default function Portfolio() {
 
   return (
     <section id="portfolio">
-      <h2 className="text-xl font-bold tracking-tight text-ink sm:text-2xl lg:text-[clamp(1.25rem,2.7vh,1.9rem)]">
+      <h2 className="text-xl font-bold tracking-tight text-ink sm:text-2xl lg:text-[1.45rem]">
         {portfolioSection.title}
       </h2>
 
       {/* 업종 필터 칩 */}
-      <div className="mt-4 -mx-1 overflow-x-auto px-1 lg:mt-[clamp(0.6rem,1.8vh,1.25rem)] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+      <div className="mt-4 -mx-1 overflow-x-auto px-1 lg:mt-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
         <div className="flex w-max gap-2">
           {portfolioFilters.map((filter) => {
             const active = selected === filter;
@@ -66,7 +65,7 @@ export default function Portfolio() {
 
       {/* 갤러리 슬라이더 (prev/next) */}
       {items.length > 0 ? (
-        <div className="relative mt-4 lg:mt-[clamp(0.6rem,1.8vh,1.25rem)]">
+        <div className="relative mt-4 lg:mt-4">
           <button
             type="button"
             onClick={() => slide(-1)}
@@ -91,18 +90,16 @@ export default function Portfolio() {
             {items.map((item) => (
               <li
                 key={item.id}
-                className="group w-40 shrink-0 snap-start sm:w-44 lg:w-[clamp(9.5rem,18vh,12.5rem)]"
+                className="group w-40 shrink-0 snap-start sm:w-44 lg:w-[10rem]"
               >
                 {/* 4:3 비율 영상 placeholder */}
                 <div className="media-ph aspect-[4/3] rounded-xl transition-all duration-200 group-hover:-translate-y-1 group-hover:shadow-lg">
                   <PlayIcon className="h-8 w-8" aria-hidden="true" />
                 </div>
-                <h3 className="mt-2 text-sm font-semibold text-ink lg:text-[clamp(0.85rem,1.7vh,1.05rem)]">
+                <h3 className="mt-2 text-sm font-semibold text-ink lg:text-[0.9rem]">
                   {item.title}
                 </h3>
-                <p className="text-xs text-slate-500 lg:text-[clamp(0.75rem,1.4vh,0.9rem)]">
-                  {item.result}
-                </p>
+                <p className="text-xs text-slate-500">{item.result}</p>
               </li>
             ))}
           </ul>
