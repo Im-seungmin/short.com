@@ -19,14 +19,14 @@ export default function Home() {
   return (
     <div id="top" className="h-full">
       <div className="mx-auto grid h-full max-w-[1600px] grid-cols-1 lg:grid-cols-2 lg:gap-x-8 xl:gap-x-12">
-        {/* 좌단 */}
-        <div className="flex flex-col gap-6 px-6 py-6 lg:min-h-0 lg:gap-[clamp(0.5rem,2.6vh,1.75rem)] lg:overflow-hidden lg:px-8 lg:py-[clamp(0.6rem,2.2vh,1.5rem)]">
+        {/* 좌단 — 위→아래 꽉 채움(justify-between) */}
+        <div className="flex flex-col gap-6 px-6 py-6 lg:min-h-0 lg:justify-between lg:gap-4 lg:overflow-hidden lg:px-8 lg:py-[clamp(0.75rem,2.4vh,1.75rem)]">
           <Hero />
           <Portfolio />
         </div>
 
-        {/* 우단 — 3개 섹션이라 더 촘촘히(높이 절약) */}
-        <div className="flex flex-col gap-6 px-6 py-6 lg:min-h-0 lg:gap-[clamp(0.35rem,1.5vh,1rem)] lg:overflow-hidden lg:px-8 lg:py-[clamp(0.5rem,1.8vh,1.1rem)]">
+        {/* 우단 — 위→아래 꽉 채움 */}
+        <div className="flex flex-col gap-6 px-6 py-6 lg:min-h-0 lg:justify-between lg:gap-3 lg:overflow-hidden lg:px-8 lg:py-[clamp(0.75rem,2.4vh,1.75rem)]">
           <Process />
           <Results />
           <Pricing />

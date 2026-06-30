@@ -36,12 +36,12 @@ export default function Portfolio() {
 
   return (
     <section id="portfolio">
-      <h2 className="text-xl font-bold tracking-tight text-ink sm:text-2xl">
+      <h2 className="text-xl font-bold tracking-tight text-ink sm:text-2xl lg:text-[clamp(1.25rem,2.7vh,1.9rem)]">
         {portfolioSection.title}
       </h2>
 
       {/* 업종 필터 칩 */}
-      <div className="mt-4 -mx-1 overflow-x-auto px-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+      <div className="mt-4 -mx-1 overflow-x-auto px-1 lg:mt-[clamp(0.6rem,1.8vh,1.25rem)] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
         <div className="flex w-max gap-2">
           {portfolioFilters.map((filter) => {
             const active = selected === filter;
@@ -66,7 +66,7 @@ export default function Portfolio() {
 
       {/* 갤러리 슬라이더 (prev/next) */}
       {items.length > 0 ? (
-        <div className="relative mt-4">
+        <div className="relative mt-4 lg:mt-[clamp(0.6rem,1.8vh,1.25rem)]">
           <button
             type="button"
             onClick={() => slide(-1)}
@@ -91,16 +91,18 @@ export default function Portfolio() {
             {items.map((item) => (
               <li
                 key={item.id}
-                className="group w-36 shrink-0 snap-start sm:w-40"
+                className="group w-40 shrink-0 snap-start sm:w-44 lg:w-[clamp(9.5rem,18vh,12.5rem)]"
               >
                 {/* 4:3 비율 영상 placeholder */}
                 <div className="media-ph aspect-[4/3] rounded-xl transition-all duration-200 group-hover:-translate-y-1 group-hover:shadow-lg">
                   <PlayIcon className="h-8 w-8" aria-hidden="true" />
                 </div>
-                <h3 className="mt-2 text-sm font-semibold text-ink">
+                <h3 className="mt-2 text-sm font-semibold text-ink lg:text-[clamp(0.85rem,1.7vh,1.05rem)]">
                   {item.title}
                 </h3>
-                <p className="text-xs text-slate-500">{item.result}</p>
+                <p className="text-xs text-slate-500 lg:text-[clamp(0.75rem,1.4vh,0.9rem)]">
+                  {item.result}
+                </p>
               </li>
             ))}
           </ul>

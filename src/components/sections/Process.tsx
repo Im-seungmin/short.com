@@ -18,13 +18,13 @@ const stepIcons = [MessageIcon, ClipboardIcon, VideoIcon, RocketIcon, TargetIcon
 export default function Process() {
   return (
     <section id="process">
-      <h2 className="text-center text-xl font-bold tracking-tight text-ink sm:text-2xl">
+      <h2 className="text-center text-xl font-bold tracking-tight text-ink sm:text-2xl lg:text-[clamp(1.2rem,2.5vh,1.8rem)]">
         {process.title}
         <br />
         {process.titleAccent}
       </h2>
 
-      <div className="mt-5 grid grid-cols-5 gap-x-2">
+      <div className="mt-5 grid grid-cols-5 gap-x-2 lg:mt-[clamp(0.6rem,1.8vh,1.5rem)]">
         {process.steps.map((step, i) => {
           const Icon = stepIcons[i];
           const isLast = i === process.steps.length - 1;
@@ -33,19 +33,19 @@ export default function Process() {
               key={step.no}
               className="relative flex flex-col items-center text-center"
             >
-              <div className="flex h-11 w-11 items-center justify-center rounded-full bg-brand-light text-brand">
-                <Icon className="h-5 w-5" aria-hidden="true" />
+              <div className="flex h-11 w-11 items-center justify-center rounded-full bg-brand-light text-brand lg:h-[clamp(2.4rem,4vh,2.9rem)] lg:w-[clamp(2.4rem,4vh,2.9rem)]">
+                <Icon className="h-5 w-5 lg:h-[clamp(1.1rem,2.2vh,1.6rem)] lg:w-[clamp(1.1rem,2.2vh,1.6rem)]" aria-hidden="true" />
               </div>
-              <h3 className="mt-2 text-xs font-semibold text-ink sm:text-sm">
+              <h3 className="mt-2 text-xs font-semibold text-ink sm:text-sm lg:text-[clamp(0.8rem,1.6vh,1rem)]">
                 {step.name}
               </h3>
-              <p className="mt-1 text-[11px] leading-snug text-slate-500 sm:text-xs">
+              <p className="mt-1 text-[11px] leading-snug text-slate-500 sm:text-xs lg:text-[clamp(0.7rem,1.4vh,0.88rem)]">
                 {step.desc}
               </p>
 
               {!isLast && (
                 <ArrowRightIcon
-                  className="absolute right-0 top-[22px] h-4 w-4 -translate-y-1/2 translate-x-1/2 text-slate-300"
+                  className="absolute right-0 top-[22px] h-4 w-4 -translate-y-1/2 translate-x-1/2 text-slate-300 lg:top-[clamp(1.3rem,2.5vh,1.8rem)]"
                   aria-hidden="true"
                 />
               )}
