@@ -17,7 +17,7 @@ export default function Footer() {
       id="footer"
       className="border-t border-ink-line bg-ink text-slate-300"
     >
-      <div className="mx-auto max-w-[1600px] px-6 py-3 lg:px-8">
+      <div className="w-full px-6 py-3 lg:px-10">
         {/* 상단 줄: 브랜드 · 내비 · SNS */}
         <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between lg:gap-6">
           <div className="flex items-center gap-2 text-white">

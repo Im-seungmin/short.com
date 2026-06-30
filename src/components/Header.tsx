@@ -14,7 +14,7 @@ export default function Header() {
 
   return (
     <header className="sticky top-0 z-50 h-16 border-b border-line bg-white/90 backdrop-blur-md">
-      <div className="mx-auto flex h-16 w-full max-w-[1600px] items-center justify-between gap-4 px-6 lg:px-8">
+      <div className="flex h-16 w-full items-center justify-between gap-4 px-6 lg:px-10">
         {/* 로고 */}
         <a href="#top" className="flex items-center gap-2 font-bold text-ink">
           <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-brand text-white">
@@ -56,7 +56,7 @@ export default function Header() {
       {/* 모바일 메뉴 */}
       {open && (
         <div className="border-t border-line bg-white md:hidden">
-          <div className="mx-auto flex w-full max-w-[1600px] flex-col px-6 py-3 lg:px-8">
+          <div className="flex w-full flex-col px-6 py-3 lg:px-10">
             {nav.map((item) => (
               <a
                 key={item.href}
