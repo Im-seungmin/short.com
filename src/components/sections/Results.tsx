@@ -20,8 +20,8 @@ export default function Results() {
           </span>
         </div>
 
-        {/* 카운트 4개 */}
-        <div className="grid flex-1 grid-cols-2 gap-3">
+        {/* 카운트 4개 — 한 줄 정렬 (기존과 동일) */}
+        <div className="grid flex-1 grid-cols-2 gap-3 sm:grid-cols-4">
           {results.stats.map((stat) => (
             <div key={stat.label}>
               <p className="text-[11px] font-semibold tracking-wider text-brand">
@@ -38,7 +38,7 @@ export default function Results() {
 
       <a
         href={results.moreCta.href}
-        className="mt-4 flex w-full items-center justify-center gap-2 rounded-lg border border-brand px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-brand/10"
+        className="mt-4 flex w-full items-center justify-center gap-2 rounded-lg border border-white/20 px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-white/10"
       >
         {results.moreCta.label}
         <ArrowRightIcon className="h-4 w-4" aria-hidden="true" />
