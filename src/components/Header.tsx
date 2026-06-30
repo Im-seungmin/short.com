@@ -13,7 +13,7 @@ export default function Header() {
   const [open, setOpen] = useState(false);
 
   return (
-    <header className="sticky top-0 z-50 h-16 border-b border-line bg-white/90 backdrop-blur-md">
+    <header className="sticky top-0 z-50 h-16 border-b border-line bg-white/90 backdrop-blur-md lg:w-1/2">
       <div className="flex h-16 w-full items-center justify-between gap-4 px-6 lg:px-10">
         {/* 로고 */}
         <a href="#top" className="flex items-center gap-2 font-bold text-ink">

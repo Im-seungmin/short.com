@@ -11,21 +11,21 @@ import Pricing from "@/components/sections/Pricing";
  * 문의 폼은 섹션이 아니라 팝업(ContactModal) — 상담/문의 CTA 가 연다.
  * 데스크탑(lg+)은 1600×780 콘텐츠 캔버스 안에서 좌/우 2단을 고정 크기로 배치하고,
  * FitToScreen 이 헤더·푸터 사이 영역에 맞춰 통째 scale 한다(한 화면·무스크롤·무잘림).
- * 헤더·푸터는 캔버스 밖 full-width 실제 크기. 모바일은 컬럼이 위→아래로 쌓여 자연 스크롤.
- * 좌/우는 좌우 패딩·사이 간격 없이 각 50% 폭으로 딱 붙는다(사용자 지시).
+ * 헤더는 좌측 섹션(50%) 위에만, 푸터는 캔버스 밖 full-width. 모바일은 컬럼이 위→아래로 쌓여 스크롤.
+ * 좌/우는 각 50% 폭, 좌우 패딩(px-8)은 유지.
  */
 export default function Home() {
   return (
     <div id="top" className="h-full">
       <div className="mx-auto grid h-full max-w-[1600px] grid-cols-1 lg:grid-cols-2">
         {/* 좌단 — 위→아래 꽉 채움(justify-between) */}
-        <div className="flex flex-col gap-6 px-6 py-6 lg:min-h-0 lg:justify-between lg:gap-4 lg:overflow-hidden lg:px-0 lg:py-5">
+        <div className="flex flex-col gap-6 px-6 py-6 lg:min-h-0 lg:justify-between lg:gap-4 lg:overflow-hidden lg:px-8 lg:py-5">
           <Hero />
           <Portfolio />
         </div>
 
         {/* 우단 — 위→아래 꽉 채움 */}
-        <div className="flex flex-col gap-6 px-6 py-6 lg:min-h-0 lg:justify-between lg:gap-3 lg:overflow-hidden lg:px-0 lg:py-5">
+        <div className="flex flex-col gap-6 px-6 py-6 lg:min-h-0 lg:justify-between lg:gap-3 lg:overflow-hidden lg:px-8 lg:py-5">
           <Process />
           <Results />
           <Pricing />
