@@ -32,7 +32,7 @@ export default function Process() {
               key={step.no}
               className="relative flex flex-col items-center text-center"
             >
-              <div className="flex h-11 w-11 items-center justify-center rounded-full bg-brand-light text-brand lg:h-12 lg:w-12">
+              <div className="flex h-11 w-11 items-center justify-center rounded-full bg-brand-light text-brand lg:h-[clamp(2.4rem,4.8vh,3rem)] lg:w-[clamp(2.4rem,4.8vh,3rem)]">
                 <Icon className="h-5 w-5 lg:h-5 lg:w-5" aria-hidden="true" />
               </div>
               <h3 className="mt-2 text-xs font-semibold text-ink sm:text-sm lg:text-[0.85rem]">

@@ -5,7 +5,6 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import FloatingCTA from "@/components/FloatingCTA";
 import ContactModal from "@/components/ContactModal";
-import FitToScreen from "@/components/FitToScreen";
 
 const SITE_URL = "https://shorts.com";
 
@@ -57,12 +56,10 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="ko" className={`${pretendard.variable} antialiased`}>
-      <body className="bg-white text-ink">
-        <FitToScreen>
-          <Header />
-          <main className="flex-1 overflow-hidden">{children}</main>
-          <Footer />
-        </FitToScreen>
+      <body className="flex min-h-dvh flex-col bg-white text-ink lg:h-dvh lg:overflow-hidden">
+        <Header />
+        <main className="flex-1 lg:min-h-0">{children}</main>
+        <Footer />
         <FloatingCTA />
         <ContactModal />
       </body>

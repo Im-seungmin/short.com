@@ -8,7 +8,7 @@ import { hero } from "@/lib/content";
 export default function Hero() {
   return (
     <section id="hero">
-      <h1 className="text-3xl font-extrabold leading-tight tracking-tight text-ink sm:text-4xl lg:text-[2.9rem]">
+      <h1 className="text-3xl font-extrabold leading-tight tracking-tight text-ink sm:text-4xl lg:text-[clamp(2rem,4.6vh,2.9rem)]">
         {hero.headlineTop}
         <br />
         {hero.headlineBottom}
@@ -37,11 +37,11 @@ export default function Hero() {
       {/* 통계 바 */}
       <div className="mt-6 grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-line bg-line shadow-sm sm:grid-cols-4 lg:mt-5">
         {hero.stats.map((stat) => (
-          <div key={stat.label} className="bg-white px-3 py-4 text-center lg:py-4">
+          <div key={stat.label} className="bg-white px-3 py-4 text-center lg:py-[clamp(0.45rem,1.7vh,0.95rem)]">
             <p className="text-xs font-medium text-slate-500 sm:text-sm lg:text-[0.85rem]">
               {stat.label}
             </p>
-            <p className="mt-1 text-2xl font-extrabold tracking-tight text-ink sm:text-3xl lg:text-[1.9rem]">
+            <p className="mt-1 text-2xl font-extrabold tracking-tight text-ink sm:text-3xl lg:text-[clamp(1.35rem,3.2vh,1.9rem)]">
               {stat.value}
               <span className="ml-1 text-sm font-semibold text-slate-500">
                 {stat.unit}

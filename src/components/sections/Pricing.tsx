@@ -17,7 +17,7 @@ export default function Pricing() {
         {pricing.plans.map((plan) => (
           <div
             key={plan.id}
-            className="flex h-full flex-col rounded-2xl border border-line bg-white p-4 text-center shadow-sm lg:p-3.5"
+            className="flex h-full flex-col rounded-2xl border border-line bg-white p-4 text-center shadow-sm lg:p-[clamp(0.6rem,1.9vh,0.9rem)]"
           >
             <h3 className="text-sm font-bold text-ink lg:text-sm">{plan.name}</h3>
 

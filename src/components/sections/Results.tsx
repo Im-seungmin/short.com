@@ -7,14 +7,14 @@ import { results } from "@/lib/content";
  */
 export default function Results() {
   return (
-    <section id="results" className="bg-ink p-4 sm:p-5 lg:p-4">
+    <section id="results" className="bg-ink p-4 sm:p-5 lg:p-[clamp(0.65rem,2vh,1rem)]">
       <h2 className="text-center text-lg font-bold tracking-tight text-white sm:text-xl lg:text-[1.2rem]">
         {results.title}
       </h2>
 
       <div className="mt-3 flex items-center gap-4 lg:mt-3">
         {/* 1:1 영상 placeholder */}
-        <div className="media-ph aspect-square w-24 shrink-0 rounded-xl sm:w-28 lg:w-[4.75rem]">
+        <div className="media-ph aspect-square w-24 shrink-0 rounded-xl sm:w-28 lg:w-[clamp(3.5rem,7vh,4.75rem)]">
           <span className="flex h-10 w-10 items-center justify-center rounded-full bg-brand text-white shadow-lg lg:h-10 lg:w-10">
             <PlayIcon className="h-5 w-5" aria-hidden="true" />
           </span>

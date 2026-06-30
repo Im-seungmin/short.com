@@ -90,7 +90,7 @@ export default function Portfolio() {
             {items.map((item) => (
               <li
                 key={item.id}
-                className="group w-40 shrink-0 snap-start sm:w-44 lg:w-[10rem]"
+                className="group w-40 shrink-0 snap-start sm:w-44 lg:w-[clamp(7.5rem,15vh,10rem)]"
               >
                 {/* 4:3 비율 영상 placeholder */}
                 <div className="media-ph aspect-[4/3] rounded-xl transition-all duration-200 group-hover:-translate-y-1 group-hover:shadow-lg">
