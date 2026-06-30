@@ -34,7 +34,7 @@ export default function Portfolio() {
   }
 
   return (
-    <section id="portfolio">
+    <section id="portfolio" className="px-6 lg:px-8">
       <h2 className="text-xl font-bold tracking-tight text-ink sm:text-2xl lg:text-[1.45rem]">
         {portfolioSection.title}
       </h2>

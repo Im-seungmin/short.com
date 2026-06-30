@@ -16,14 +16,14 @@ export default function Home() {
   return (
     <div id="top" className="h-full">
       <div className="grid h-full grid-cols-1 lg:grid-cols-2">
-        {/* 좌단 — 위→아래 꽉 채움(justify-between) */}
-        <div className="flex flex-col gap-6 px-6 py-6 lg:min-h-0 lg:justify-between lg:gap-4 lg:overflow-hidden lg:px-8 lg:py-[clamp(0.5rem,2vh,1.5rem)]">
+        {/* 좌단 — 위→아래 꽉 채움. 좌우 패딩은 각 섹션이 가짐(컬럼엔 없음) */}
+        <div className="flex flex-col gap-6 py-6 lg:min-h-0 lg:justify-between lg:gap-4 lg:overflow-hidden lg:py-[clamp(0.5rem,2vh,1.5rem)]">
           <Hero />
           <Portfolio />
         </div>
 
-        {/* 우단 — 위→아래 꽉 채움 */}
-        <div className="flex flex-col gap-6 px-6 py-6 lg:min-h-0 lg:justify-between lg:gap-3 lg:overflow-hidden lg:px-8 lg:py-[clamp(0.5rem,2vh,1.5rem)]">
+        {/* 우단 — Results 다크밴드는 full-bleed(컬럼 끝까지), 나머지는 섹션 패딩 */}
+        <div className="flex flex-col gap-6 py-6 lg:min-h-0 lg:justify-between lg:gap-3 lg:overflow-hidden lg:py-[clamp(0.5rem,2vh,1.5rem)]">
           <Process />
           <Results />
           <Pricing />

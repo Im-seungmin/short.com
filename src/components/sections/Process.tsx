@@ -16,7 +16,7 @@ const stepIcons = [MessageIcon, ClipboardIcon, VideoIcon, RocketIcon, TargetIcon
  */
 export default function Process() {
   return (
-    <section id="process">
+    <section id="process" className="px-6 lg:px-8">
       <h2 className="text-center text-xl font-bold tracking-tight text-ink sm:text-2xl lg:text-[1.35rem]">
         {process.title}
         <br />

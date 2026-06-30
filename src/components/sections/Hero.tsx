@@ -7,7 +7,7 @@ import { hero } from "@/lib/content";
  */
 export default function Hero() {
   return (
-    <section id="hero">
+    <section id="hero" className="px-6 lg:px-8">
       <h1 className="text-3xl font-extrabold leading-tight tracking-tight text-ink sm:text-4xl lg:text-[clamp(2rem,4.6vh,2.9rem)]">
         {hero.headlineTop}
         <br />

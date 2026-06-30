@@ -8,7 +8,7 @@ import { pricing } from "@/lib/content";
  */
 export default function Pricing() {
   return (
-    <section id="pricing">
+    <section id="pricing" className="px-6 lg:px-8">
       <h2 className="text-center text-lg font-bold tracking-tight text-ink sm:text-xl lg:text-[1.2rem]">
         {pricing.title}
       </h2>
