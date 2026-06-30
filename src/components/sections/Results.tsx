@@ -7,14 +7,14 @@ import { results } from "@/lib/content";
  */
 export default function Results() {
   return (
-    <section id="results" className="rounded-2xl bg-ink p-5 sm:p-6">
+    <section id="results" className="rounded-2xl bg-ink p-4 sm:p-5">
       <h2 className="text-center text-lg font-bold tracking-tight text-white sm:text-xl">
         {results.title}
       </h2>
 
-      <div className="mt-4 flex items-center gap-4">
+      <div className="mt-3 flex items-center gap-4">
         {/* 1:1 영상 placeholder */}
-        <div className="media-ph aspect-square h-24 w-24 shrink-0 rounded-xl sm:h-28 sm:w-28">
+        <div className="media-ph aspect-square w-24 shrink-0 rounded-xl sm:w-28 lg:w-[clamp(5rem,9.5vh,7rem)]">
           <span className="flex h-10 w-10 items-center justify-center rounded-full bg-brand text-white shadow-lg">
             <PlayIcon className="h-5 w-5" aria-hidden="true" />
           </span>
@@ -38,7 +38,7 @@ export default function Results() {
 
       <a
         href={results.moreCta.href}
-        className="mt-4 flex w-full items-center justify-center gap-2 rounded-lg border border-white/20 px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-white/10"
+        className="mt-3 flex w-full items-center justify-center gap-2 rounded-lg border border-white/20 px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-white/10"
       >
         {results.moreCta.label}
         <ArrowRightIcon className="h-4 w-4" aria-hidden="true" />
