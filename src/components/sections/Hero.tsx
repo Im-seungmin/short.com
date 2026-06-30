@@ -22,9 +22,13 @@ export default function Hero() {
       </p>
 
       <div className="mt-5 flex flex-col gap-3 sm:flex-row lg:mt-5">
-        <ContactTrigger className="inline-flex items-center justify-center rounded-lg bg-brand px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-brand-dark sm:w-44 lg:py-3">
+        {/* 무료 샘플 받아보기 — 모달 미연결(사용자 지시: 폼은 "상담 문의하기"에서만) */}
+        <button
+          type="button"
+          className="inline-flex items-center justify-center rounded-lg bg-brand px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-brand-dark sm:w-44 lg:py-3"
+        >
           {hero.primaryCta.label}
-        </ContactTrigger>
+        </button>
         <ContactTrigger className="inline-flex items-center justify-center rounded-lg border border-ink bg-white px-6 py-3 text-sm font-semibold text-ink transition-colors hover:bg-surface sm:w-44 lg:py-3">
           {hero.secondaryCta.label}
         </ContactTrigger>

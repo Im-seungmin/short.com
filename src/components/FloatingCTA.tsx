@@ -1,11 +1,11 @@
 import { KakaoIcon, PhoneIcon } from "@/components/ui/Icons";
-import ContactTrigger from "@/components/ContactTrigger";
 import { company } from "@/lib/content";
 
 /**
  * 우하단 고정 플로팅 버튼 — 카카오톡 문의 + 전화 클릭.
  * 모바일 즉시 연결 / 빠른 상담 유도 (기획서 "기술적으로 요청할 기능").
- * 카카오 채널 URL 은 추후 제공 → 임시로 문의 팝업(ContactModal)을 연다.
+ * 카카오 채널 URL 은 추후 제공 → URL 등록 시 채널로 연결(현재는 비활성 placeholder).
+ * (문의 폼은 "상담 문의하기" CTA 에서만 열림 — 사용자 지시)
  */
 export default function FloatingCTA() {
   const tel = company.phones[0].replace(/-/g, "");
@@ -23,9 +23,13 @@ export default function FloatingCTA() {
           <KakaoIcon className="h-7 w-7" />
         </a>
       ) : (
-        <ContactTrigger aria-label="카카오톡 문의" className={kakaoClass}>
+        <button
+          type="button"
+          aria-label="카카오톡 문의 (채널 URL 추후 제공)"
+          className={kakaoClass}
+        >
           <KakaoIcon className="h-7 w-7" />
-        </ContactTrigger>
+        </button>
       )}
       <a
         href={`tel:${tel}`}

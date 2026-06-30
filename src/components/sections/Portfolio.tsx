@@ -105,9 +105,12 @@ export default function Portfolio() {
           </ul>
         </div>
       ) : (
-        <p className="mt-8 text-center text-sm text-slate-500">
-          준비 중입니다. 곧 더 많은 사례를 만나보실 수 있습니다.
-        </p>
+        // 사례 없는 업종(예: 뷰티) 선택 시에도 갤러리 영역 높이 유지 → 레이아웃 안 흔들림
+        <div className="mt-4 flex min-h-[169px] items-center justify-center lg:mt-4">
+          <p className="text-center text-sm text-slate-500">
+            준비 중입니다. 곧 더 많은 사례를 만나보실 수 있습니다.
+          </p>
+        </div>
       )}
     </section>
   );
