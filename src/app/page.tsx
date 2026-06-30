@@ -17,13 +17,13 @@ export default function Home() {
     <div id="top" className="h-full">
       <div className="mx-auto grid h-full max-w-[1600px] grid-cols-1 lg:grid-cols-2 lg:gap-x-8 xl:gap-x-12">
         {/* 좌단 */}
-        <div className="flex flex-col gap-6 px-6 py-6 lg:min-h-0 lg:gap-5 lg:overflow-y-auto lg:px-8 lg:py-7 xl:gap-7">
+        <div className="flex flex-col gap-6 px-6 py-6 lg:min-h-0 lg:gap-5 lg:overflow-y-auto lg:px-8 lg:py-6 xl:gap-6">
           <Hero />
           <Portfolio />
         </div>
 
         {/* 우단 */}
-        <div className="flex flex-col gap-6 px-6 py-6 lg:min-h-0 lg:gap-5 lg:overflow-y-auto lg:px-8 lg:py-7 xl:gap-7">
+        <div className="flex flex-col gap-6 px-6 py-6 lg:min-h-0 lg:gap-4 lg:overflow-y-auto lg:px-8 lg:py-6 xl:gap-5">
           <Process />
           <Results />
           <Pricing />

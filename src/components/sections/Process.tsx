@@ -39,7 +39,7 @@ export default function Process() {
               <h3 className="mt-2 text-xs font-semibold text-ink sm:text-sm">
                 {step.name}
               </h3>
-              <p className="mt-1 hidden text-xs leading-snug text-slate-500 xl:block">
+              <p className="mt-1 text-[11px] leading-snug text-slate-500 sm:text-xs">
                 {step.desc}
               </p>
 
