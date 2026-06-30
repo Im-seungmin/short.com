@@ -20,10 +20,15 @@ export default function Results() {
           </span>
         </div>
 
-        {/* 카운트 4개 — 한 줄 정렬 (기존과 동일) */}
-        <div className="grid flex-1 grid-cols-2 gap-3 sm:grid-cols-4">
-          {results.stats.map((stat) => (
-            <div key={stat.label}>
+        {/* 카운트 4개 — 한 줄 정렬 + 사이 세로 구분선 (mockup) */}
+        <div className="grid flex-1 grid-cols-2 gap-3 sm:grid-cols-4 sm:gap-0">
+          {results.stats.map((stat, i) => (
+            <div
+              key={stat.label}
+              className={
+                i > 0 ? "sm:border-l sm:border-white/15 sm:pl-4" : "sm:pl-0"
+              }
+            >
               <p className="text-[11px] font-semibold tracking-wider text-brand lg:text-[0.75rem]">
                 {stat.caption}
               </p>
